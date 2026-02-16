@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evaluation Results - CBAM+YOLOv8</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f5f6fa; }
+        .container { margin-top: 40px; }
+        .chart-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            margin: 10px 0;
+            height: auto;
+        }
+        h4 { margin-top: 20px; }
+        .section-title { margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <div class="container text-center">
+        <h1>📊 Evaluation Results</h1>
+        <p class="text-muted">These charts summarize the relative improvements and evaluation metrics.</p>
+
+        <!-- 🔹 Navigation Buttons -->
+        <div class="text-center mb-4">
+            <a href="/" class="btn btn-outline-secondary">Back to Detection Page</a>
+            <a href="/training_metrics" class="btn btn-outline-primary ms-2">View Training Performance</a>
+            <a href="/ttest_results" class="btn btn-outline-warning ms-2">View T-Test Results</a>
+        </div>
+
+        <!-- ==================== PHASE 1 ==================== -->
+        <h2 class="section-title">Phase 1: Different Placement of CBAM</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h4>F1-Score Results</h4>
+                <img src="{{ url_for('static', filename=curves['F1_Results_phase1']) }}" alt="F1-Score Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>F1-Score Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['F1_Improvements_phase1']) }}" alt="F1-Score Improvements" class="chart-img">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>mAP@50 Results</h4>
+                <img src="{{ url_for('static', filename=curves['mAP50_Results_phase1']) }}" alt="mAP@50 Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>mAP@50 Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['mAP50_Improvements_phase1']) }}" alt="mAP@50 Improvements" class="chart-img">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>mAP@50-95 Results</h4>
+                <img src="{{ url_for('static', filename=curves['mAP5095_Results_phase1']) }}" alt="mAP@50-95 Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>mAP@50-95 Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['mAP5095_Improvements_phase1']) }}" alt="mAP@50-95 Improvements" class="chart-img">
+            </div>
+        </div>
+
+        <!-- ==================== PHASE 2 ==================== -->
+        <h2 class="section-title">Phase 2: Different Scales of YOLOv8 with CBAM</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h4>F1-Score Results</h4>
+                <img src="{{ url_for('static', filename=curves['F1_Results_phase2']) }}" alt="F1-Score Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>F1-Score Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['F1_Improvements_phase2']) }}" alt="F1-Score Improvements" class="chart-img">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>mAP@50 Results</h4>
+                <img src="{{ url_for('static', filename=curves['mAP50_Results_phase2']) }}" alt="mAP@50 Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>mAP@50 Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['mAP50_Improvements_phase2']) }}" alt="mAP@50 Improvements" class="chart-img">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>mAP@50-95 Results</h4>
+                <img src="{{ url_for('static', filename=curves['mAP5095_Results_phase2']) }}" alt="mAP@50-95 Results" class="chart-img">
+            </div>
+            <div class="col-md-6">
+                <h4>mAP@50-95 Improvements (%)</h4>
+                <img src="{{ url_for('static', filename=curves['mAP5095_Improvements_phase2']) }}" alt="mAP@50-95 Improvements" class="chart-img">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

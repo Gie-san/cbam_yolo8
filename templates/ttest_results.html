@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Test Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .table th, .table td {
+            vertical-align: middle;
+        }
+        .comparison-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .comparison-title {
+            font-weight: 600;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .count-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+
+        <h1 class="text-center mb-4">Paired Sample T-Test Results</h1>
+
+        <!-- 🔹 Navigation Buttons -->
+        <div class="text-center mb-4">
+            <a href="/" class="btn btn-outline-secondary">Back to Detection Page</a>
+            <a href="/training_metrics" class="btn btn-outline-primary ms-2">View Training Performance</a>
+            <a href="/evaluation_results" class="btn btn-outline-success ms-2">View Evaluation Results</a>
+        </div>
+
+        <!-- 🔹 Training Results Section -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5 class="mb-0">YOLOv8 Training Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-hover text-center align-middle">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Fold 1</th>
+                                    <th>Fold 2</th>
+                                    <th>Fold 3</th>
+                                    <th>Fold 4</th>
+                                    <th>Fold 5</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in training_results_yolo %}
+                                <tr>
+                                    <td>{{ result.name }}</td>
+                                    <td>{{ result.fold1 }}</td>
+                                    <td>{{ result.fold2 }}</td>
+                                    <td>{{ result.fold3 }}</td>
+                                    <td>{{ result.fold4 }}</td>
+                                    <td>{{ result.fold5 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">CBAM+YOLOv8 Training Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-hover text-center align-middle">
+                            <thead class="table-success">
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Fold 1</th>
+                                    <th>Fold 2</th>
+                                    <th>Fold 3</th>
+                                    <th>Fold 4</th>
+                                    <th>Fold 5</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in training_results_cbam %}
+                                <tr>
+                                    <td>{{ result.name }}</td>
+                                    <td>{{ result.fold1 }}</td>
+                                    <td>{{ result.fold2 }}</td>
+                                    <td>{{ result.fold3 }}</td>
+                                    <td>{{ result.fold4 }}</td>
+                                    <td>{{ result.fold5 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 Sample Comparison Images -->
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-info text-white text-center">
+                <h5 class="mb-0">Sample Detection Comparison (CBAM+YOLOv8 vs YOLOv8)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    {% for img in comparison_images %}
+                    <div class="col-md-4 mb-4">
+                        <h6 class="comparison-title">{{ img.title }}</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="fw-bold text-primary">YOLOv8</p>
+                                <img src="{{ img.yolo_image }}" alt="YOLOv8 Result" class="comparison-img">
+                                <p class="count-text text-muted">(Detected Objects: {{ img.yolo_image_count }})</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="fw-bold text-success">CBAM+YOLOv8</p>
+                                <img src="{{ img.cbam_image }}" alt="CBAM+YOLOv8 Result" class="comparison-img">
+                                <p class="count-text text-muted">(Detected Objects: {{ img.cbam_image_count }})</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 Paired Sample T-Test Results -->
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark text-white text-center">
+                <h5 class="mb-0">Paired Sample T-Test Results</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover text-center align-middle">
+                    <thead class="table-dark text-white">
+                        <tr>
+                            <th>Metric</th>
+                            <th>Mean YOLOv8</th>
+                            <th>Mean CBAM+YOLOv8</th>
+                            <th>SD YOLOv8</th>
+                            <th>SD CBAM+YOLOv8</th>
+                            <th>n</th>
+                            <th>Mean Diff</th>
+                            <th>95% CI Lower</th>
+                            <th>95% CI Upper</th>
+                            <th>t(df)</th>
+                            <th>p-value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in ttest_results %}
+                        <tr>
+                            <td>{{ result.name }}</td>
+                            <td>{{ result.mean_yolo }}</td>
+                            <td>{{ result.mean_cbam }}</td>
+                            <td>{{ result.sd_yolo }}</td>
+                            <td>{{ result.sd_cbam }}</td>
+                            <td>{{ result.n }}</td>
+                            <td>{{ result.mean_diff }}</td>
+                            <td>{{ result['95%_ci_lower'] }}</td>
+                            <td>{{ result['95%_ci_upper'] }}</td>
+                            <td>{{ result['t(df)'] }}</td>
+                            <td>{{ result.p_value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
